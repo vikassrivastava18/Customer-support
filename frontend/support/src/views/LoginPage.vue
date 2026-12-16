@@ -87,13 +87,11 @@ const submit = async (): Promise<void> => {
 }
 </script>
 
-
 <style scoped>
     .card {
         width: 40vw;
         margin: 0 auto;
     }
-
     form {
         width: 100%;
     }

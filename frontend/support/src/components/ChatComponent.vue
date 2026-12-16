@@ -95,7 +95,6 @@ const submitForm = async (): Promise<void> => {
     })
   } finally {
     disableChatBtn.value = false
-    // form.query = ''
   }
 }
 </script>
@@ -123,7 +122,6 @@ const submitForm = async (): Promise<void> => {
   bottom: 0;
   right: 15px;
   z-index: 9;
-
 }
 
 /* Add styles to the form container */

@@ -8,8 +8,8 @@ const routes = [
     { path: '/books', component: () => import('./views/BookPage.vue'), meta: { requiresAuth: true }},
     { path: '/tickets', component: () => import('./views/TicketsPage.vue'), meta: { requiresAuth: true }},
     { path: '/create-ticket', component: () => import('./views/CreateTicket.vue'), meta: { requiresAuth: true }},
-    { path: '/admin', component: () => import('./views/AdminPage.vue'), meta: { requiresAuth: true }},    
-    { path: '/admin/reply/:id', component: () => import('./views/AdminReply.vue'), meta: { requiresAuth: true } },]
+    { path: '/admin', component: () => import('./views/AdminPage.vue'), meta: { requiresAuth: true, requiresStaff: true }},
+    { path: '/admin/reply/:id', component: () => import('./views/AdminReply.vue'), meta: { requiresAuth: true, requiresStaff: true } },]
 
 const router = createRouter({
     history: createWebHistory(),
@@ -17,16 +17,19 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  if (to.meta.requiresAuth) {
-    const token = localStorage.getItem('Authentication-Token');
-    if (token) {
-      next(); // User is authenticated, allow access
-    } else {
-      next('/login'); // Redirect to login page if not authenticated
-    }
-  } else {
-    next(); // No authentication required, allow access
+  const token = localStorage.getItem('Authentication-Token')
+  if (to.meta.requiresAuth && !token) {
+    next('/login')
+    return
   }
+
+  const isStaff = localStorage.getItem('Is-Staff') === 'true'
+  if (to.meta.requiresStaff && !isStaff) {
+    next('/')
+    return
+  }
+
+  next()
 });
 
 export default router

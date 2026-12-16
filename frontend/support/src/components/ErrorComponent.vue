@@ -56,9 +56,11 @@ export default {
 </script>
 
 <style scoped>
+
 .toast-header {
     background-color: #e03d4b;
     color: #fcf2f3;
     border-bottom: 1px solid #f5c6cb;
 }
+
 </style>

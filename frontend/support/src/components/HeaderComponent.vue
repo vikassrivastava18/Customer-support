@@ -86,7 +86,7 @@ const login = () => {
   justify-content: space-between;
   gap: 1rem;
   background: linear-gradient(135deg, #6d5456 0%, #83686b 100%);
-  padding: 0.7rem 1.5rem;
+  padding: 0.2rem 1.5rem;
   box-shadow: 0 6px 18px rgba(32, 16, 18, 0.15);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
