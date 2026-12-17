@@ -16,7 +16,7 @@ from utils.tools import Tools
 load_dotenv()
 
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-llm2 = ChatOpenAI(model="gpt-4.1-nano", temperature=0)
+llm2 = ChatOpenAI(model="gpt-5.4-nano", temperature=0)
 checkpointer = InMemorySaver()
 
 # Bind the tools
@@ -123,5 +123,4 @@ class Graph:
         )
         builder.add_edge("tools", "assistant")
         react_graph = builder.compile(checkpointer=checkpointer)
-
         return react_graph

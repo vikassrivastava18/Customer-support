@@ -74,5 +74,4 @@ class StaffApiTests(TestCase):
         self.client.force_authenticate(user=self.author_user)
 
         response = self.client.get('/staff/tickets')
-
         self.assertEqual(response.status_code, 403)

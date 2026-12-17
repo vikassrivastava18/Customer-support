@@ -1,6 +1,6 @@
 <template>    
-    <div class="card mt-2">        
-        <form @submit.prevent="submit" class="p-4 mt-2">
+    <div>        
+        <form @submit.prevent="submit">
             <h2 class="p-2 mt-0">Login</h2>
             <div class="mb-3">
                 <label for="exampleInputEmail1" class="form-label">Username</label>
@@ -72,7 +72,7 @@ const submit = async (): Promise<void> => {
                         
         }
     } catch (error: unknown) {
-        if (axios.isAxiosError(error) && error.response && (error.response.status === 401 || error.response.status === 400)) {
+        if (axios.isAxiosError(error) && error.response && error.response.status === 401) {
             store.dispatch('error/showError', {
                 title: 'Login Failed',
                 message: 'Invalid username or password'
@@ -93,9 +93,17 @@ const submit = async (): Promise<void> => {
         margin: 0 auto;
     }
     form {
-        width: 100%;
+        width: 40vw;  
+        background: linear-gradient(160deg, #fff5f2 0%, #fdf0ef 100%);
+        border: 1px solid rgba(217, 127, 107, 0.15);
+        border-radius: 24px;
+        padding: 1.25rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        margin: 0 auto;
+        margin-top: 2rem;
     }
     h2 {
         text-align: center;
     }
+
 </style>
