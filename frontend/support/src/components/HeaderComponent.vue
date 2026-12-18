@@ -165,7 +165,7 @@ const login = () => {
 
   .login-btn {
     background: #fff;
-    color: var(--button-text);
+    color: #000;
   }
 
   .logout-btn {

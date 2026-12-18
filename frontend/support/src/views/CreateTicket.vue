@@ -122,6 +122,10 @@ const submitTicket = async () => {
 
     } catch (error: unknown) {
         console.error('Error creating ticket:', error instanceof Error ? error.message : String(error))
+        proxy.$store.dispatch('error/showError', {
+            title: 'Error creating ticket',
+            message: error instanceof Error ? error.message : String(error)
+        })
     } finally {
         isLoading.value = false
     }

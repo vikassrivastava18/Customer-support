@@ -78,6 +78,10 @@ async function getBooks(): Promise<void> {
         books.value = res.data as Book[]
     } catch (error: unknown) {
         console.error('Error:', (error as Error).message)
+        proxy.$store.dispatch('error/showError', {
+            title: 'Could not fetch the books.',
+            message: 'Sorry, some error occured, please try later'
+        })
     }
 }
 </script>

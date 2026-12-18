@@ -1,7 +1,6 @@
 <template>
     <section class="container">
         <h4>All Tickets
-            
         </h4>
         <div class="d-flex flex-row flex-wrap mb-3">
             <div v-for="ticket in tickets" :key="ticket.id" class="card mt-4 mx-4" style="width: 20rem;">
@@ -61,8 +60,8 @@ async function getTickets(): Promise<void> {
     } catch (error: any) {
         console.error('Error:', error.message)
         proxy.$store.dispatch('error/showError', {
-            title: 'Please login as staff.',
-            message: 'You do not have access to this page'
+            title: 'Some error occured',
+            message: 'Sorry, please try again later.'
         })
     }
 }

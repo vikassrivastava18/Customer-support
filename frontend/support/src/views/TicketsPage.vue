@@ -104,12 +104,16 @@ async function getTickets() {
         const res = await proxy.$axios.get<Ticket[]>(url)
         console.log('Tickets data: ', res)
         tickets.value = res.data
-    } catch (error: unknown) {
+    } catch (error: unknown) {        
         if (error instanceof Error) {
             console.error('Error:', error.message)
         } else {
             console.error('Error:', error)
         }
+        proxy.$store.dispatch('error/showError', {
+            title: 'Some error occured',
+            message: 'Sorry, please try again later.'
+        })
     }
 }
 </script>
